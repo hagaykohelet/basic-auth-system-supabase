@@ -13,9 +13,12 @@ loginRouter.post('/', async(req, res) => {
         .from("users")
         .select("*")
         .eq("username", username)
-        .eq("password", password)
-        if(data.length ===0||error){
-            return res.send("wrong user name or password ")
+        if(data.length === 0||error){
+            return res.status(401).send("user not found")
+        }
+        let checkPassword = data.filter((element)=> element.password === password)
+        if(checkPassword.length === 0){
+            return res.status(401).send("password are not exist")
         }
         return res.send("login successful ")
     }catch(err){
